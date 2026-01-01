@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026</title>
+    <link rel="stylesheet" href="STYLE.CSS">
+</head>
+<body>
+    <!-- Background Image Layer - First Page -->
+    <div class="background-image-layer">
+        <!-- Replace with your image path below -->
+        <img src="mine.jpeg" alt="Background" class="background-img">
+        <div class="background-overlay"></div>
+    </div>
+
+    <!-- Background Image Layer - Celebration Page -->
+    <div class="celebration-background-layer">
+        <!-- Replace with your celebration image path below -->
+        <img src="mine3.jpeg" alt="Celebration Background" class="celebration-background-img">
+        <div class="celebration-background-overlay"></div>
+    </div>
+    
+    <!-- Background Decorations -->
+    <div class="background-decorations">
+        <div class="stars-container"></div>
+        <div class="floating-shapes"></div>
+        <div class="name-background-display"></div>
+        <div class="chosen-text">CHOSEN</div>
+    </div>
+    
+    <canvas id="fireworks-canvas"></canvas>
+    
+    <div class="container">
+        <div id="input-section" class="input-section">
+            <h1 class="year-title">2026</h1>
+            <p class="intro-text">Welcome to a brand new year!</p>
+            
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="nameInput" 
+                    placeholder="Enter your name..." 
+                    class="name-input"
+                    autocomplete="off"
+                >
+                <button id="celebrateBtn" class="celebrate-btn">Celebrate! 🎉</button>
+            </div>
+            
+            <p class="hint-text">Press Enter or click the button</p>
+        </div>
+        
+        <div id="celebration-section" class="celebration-section hidden">
+            <div class="confetti-container"></div>
+            
+            <div class="celebration-content">
+                <h1 class="greeting-text">Happy New Year</h1>
+                <h2 class="name-display"></h2>
+                <p class="year-text">2026</p>
+                
+                <div class="wishes-list">
+                    <p class="wish wish-1">✨ Wishing you happiness and joy</p>
+                    <p class="wish wish-2">🌟 May your dreams come true</p>
+                    <p class="wish wish-3"> 🌟Here's to new beginnings</p>
+                    <p class="wish wish-4"> 🌟Celebrate every moment</p>
+                </div>
+                
+                <button id="restartBtn" class="restart-btn">Start Over</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Creator Footer -->
+    <footer class="creator-footer">
+        <p>CREATED BY <span class="highlight">CHOSEN</span></p>
+    </footer>
+
+    <script src="INDEX.JS"></script>
+</body>
+</html>

@@ -1,0 +1,1118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background Image Layer */
+.background-image-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.background-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation: zoom-pan 20s ease-in-out infinite;
+    filter: brightness(0.7) contrast(1.1);
+    transition: filter 0.5s ease, opacity 0.5s ease;
+}
+
+/* Celebration Background Image Layer */
+.celebration-background-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.celebration-background-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation: zoom-pan 20s ease-in-out infinite;
+    /* make celebration image clearer: brighter, slightly more saturated, normal contrast */
+    filter: brightness(0.95) contrast(1.05) saturate(1.08);
+    transition: filter 0.5s ease, opacity 0.5s ease;
+}
+
+.celebration-background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* subtle, low-opacity overlay so background image remains clear */
+    background: radial-gradient(circle at center, rgba(255, 215, 0, 0.06) 0%, rgba(255, 105, 180, 0.08) 100%);
+    animation: overlay-pulse 8s ease-in-out infinite;
+    z-index: 0;
+}
+
+/* Celebration-specific styling (applies when JS toggles `celebration-active` on <body>) */
+body.celebration-active .background-img {
+    opacity: 0;
+}
+
+body.celebration-active .celebration-background-layer {
+    opacity: 1;
+}
+
+/* Fallback visual when no image is available: strong celebratory gradient */
+body.celebration-active {
+    background: radial-gradient(circle at 30% 20%, #ffefba 0%, #ff7eb3 25%, #ff6f91 50%, #7ee8fa 100%);
+    background-size: cover;
+    overflow: auto; /* allow page to grow and scroll when celebration is active */
+    min-height: auto;
+}
+
+@keyframes zoom-pan {
+    0% {
+        transform: scale(1) translateY(0);
+        filter: brightness(0.7) contrast(1.1) blur(0px);
+    }
+    50% {
+        transform: scale(1.1) translateY(-20px);
+        filter: brightness(0.75) contrast(1.2) blur(1px);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        filter: brightness(0.7) contrast(1.1) blur(0px);
+    }
+}
+
+/* Background Overlay */
+.background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.6) 100%);
+    animation: overlay-pulse 8s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes overlay-pulse {
+    0%, 100% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: transparent;
+}
+
+body.celebration-active canvas {
+    /* soften the dark canvas overlay so the celebration background image shows through */
+    background: radial-gradient(circle at center, rgba(10, 10, 40, 0.12), rgba(0, 0, 0, 0.25));
+}
+
+/* Background Decorations */
+.background-decorations {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.3;
+        box-shadow: 0 0 5px 1px rgba(255, 255, 255, 0.4);
+    }
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 15px 3px rgba(255, 255, 255, 1);
+    }
+}
+
+.floating-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.shape {
+    position: absolute;
+    opacity: 0.1;
+    animation: float 20s ease-in-out infinite;
+}
+
+.shape.shape-1 {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.shape.shape-2 {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.3) 0%, transparent 70%);
+    top: 60%;
+    right: 10%;
+    animation-delay: 5s;
+}
+
+.shape.shape-3 {
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(0, 206, 209, 0.3) 0%, transparent 70%);
+    bottom: 10%;
+    left: 20%;
+    animation-delay: 10s;
+}
+
+.shape.shape-4 {
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(138, 43, 226, 0.3) 0%, transparent 70%);
+    top: 40%;
+    right: 5%;
+    animation-delay: 2.5s;
+}
+
+.shape.shape-5 {
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(50, 205, 50, 0.3) 0%, transparent 70%);
+    top: 20%;
+    right: 25%;
+    animation-delay: 7.5s;
+}
+
+/* Name Background Display */
+.name-background-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 200px;
+    font-weight: 900;
+    color: transparent;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 105, 180, 0.15), rgba(0, 206, 209, 0.15));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+    filter: blur(2px);
+    opacity: 0;
+    animation: bgNameFadeIn 0.8s ease-out 0.5s forwards;
+    z-index: 0;
+    pointer-events: none;
+    letter-spacing: 8px;
+    white-space: nowrap;
+    max-width: 90vw;
+}
+
+/* CHOSEN Background Text */
+.chosen-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 280px;
+    font-weight: 900;
+    color: transparent;
+    background: linear-gradient(135deg, 
+                    rgba(255, 215, 0, 0.08),
+                    rgba(255, 105, 180, 0.08),
+                    rgba(0, 206, 209, 0.08),
+                    rgba(138, 43, 226, 0.08));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: blur(3px);
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+    letter-spacing: 20px;
+    white-space: nowrap;
+    animation: float 15s ease-in-out infinite;
+    text-shadow: 
+        0 0 40px rgba(255, 215, 0, 0.1),
+        0 0 80px rgba(255, 105, 180, 0.1),
+        0 0 120px rgba(0, 206, 209, 0.1);
+}
+
+@keyframes bgNameFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 0.08;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Decorative Elements */
+.decoration-circle {
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    animation: rotate-circle 20s linear infinite;
+}
+
+@keyframes rotate-circle {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.decoration-triangle {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    border-bottom: 86px solid rgba(255, 255, 255, 0.15);
+    animation: float 25s ease-in-out infinite;
+}
+
+.decoration-diamond {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 215, 0, 0.15);
+    transform: rotate(45deg);
+    animation: pulse-scale 3s ease-in-out infinite;
+}
+
+@keyframes pulse-scale {
+    0%, 100% {
+        transform: rotate(45deg) scale(1);
+    }
+    50% {
+        transform: rotate(45deg) scale(1.2);
+    }
+}
+
+/* Corner Decorations */
+.background-decorations::before {
+    content: '⭐';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 50px;
+    animation: float 8s ease-in-out infinite;
+    z-index: 0;
+}
+
+.background-decorations::after {
+    content: '🌟';
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 50px;
+    animation: float 8s ease-in-out infinite 2s;
+    z-index: 0;
+}
+
+/* Creator Footer */
+.creator-footer {
+    position: relative; /* flow with document */
+    margin: 20px auto 30px auto; /* sit below content */
+    z-index: 10;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    display: block;
+}
+
+.creator-footer p {
+    color: white;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4),
+                 0 0 20px rgba(255, 255, 255, 0.3);
+    margin: 0;
+    animation: fadeInUp 1s ease-out 0.3s backwards;
+}
+
+.creator-footer .highlight {
+    background: linear-gradient(135deg, #FFD700, #FF1493, #00CED1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
+    letter-spacing: 3px;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+/* Input Section */
+.input-section {
+    animation: slideIn 0.8s ease-out;
+    position: relative;
+    z-index: 5;
+}
+
+.year-title {
+    font-size: 100px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.8),
+                 0 0 80px rgba(255, 215, 0, 0.6),
+                 0 0 120px rgba(255, 105, 180, 0.4);
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite;
+    letter-spacing: 6px;
+}
+
+.intro-text {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 30px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4),
+                 0 0 30px rgba(255, 255, 255, 0.3);
+    animation: fadeInDown 1s ease-out;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 1.2s ease-out;
+    position: relative;
+}
+
+.input-wrapper::before {
+    content: '🎊';
+    position: absolute;
+    left: -30px;
+    font-size: 24px;
+    animation: rotate-emoji 4s linear infinite;
+}
+
+.input-wrapper::after {
+    content: '🎉';
+    position: absolute;
+    right: -30px;
+    font-size: 24px;
+    animation: rotate-emoji 4s linear infinite -2s;
+}
+
+@keyframes rotate-emoji {
+    0% {
+        transform: rotate(0deg) translateY(0);
+    }
+    50% {
+        transform: rotate(180deg) translateY(-10px);
+    }
+    100% {
+        transform: rotate(360deg) translateY(0);
+    }
+}
+
+.name-input {
+    padding: 18px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    width: 360px;
+    max-width: 100%;
+    outline: none;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2),
+                0 0 0 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+}
+
+.name-input:focus {
+    transform: scale(1.06) translateY(-2px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3),
+                0 0 20px rgba(255, 215, 0, 0.4);
+    border-radius: 50px;
+}
+
+.name-input::placeholder {
+    color: #999;
+}
+
+.celebrate-btn {
+    padding: 18px 48px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(245, 87, 108, 0.4),
+                0 0 0 0 rgba(245, 87, 108, 0.7);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.celebrate-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.celebrate-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(245, 87, 108, 0.6),
+                0 0 30px rgba(245, 87, 108, 0.8);
+}
+
+.celebrate-btn:hover::before {
+    left: 100%;
+}
+
+.celebrate-btn:active {
+    transform: translateY(-2px);
+}
+
+.hint-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    margin-top: 15px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Celebration Section */
+.celebration-section {
+    position: relative; /* allow section to expand with content */
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* start content near top so it fits naturally */
+    padding: 80px 20px;
+    box-sizing: border-box;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.celebration-section.hidden {
+    display: none;
+}
+
+.celebration-content {
+    text-align: center;
+    z-index: 3;
+    position: relative;
+    padding: 20px;
+    padding-bottom: 120px; /* keep restart button above footer */
+}
+
+/* Additional Decorative Elements */
+.celebration-content::before {
+    content: '✨ ✨ ✨';
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    letter-spacing: 15px;
+    animation: bounce-decoration 2s ease-in-out infinite;
+}
+
+.celebration-content::after {
+    content: '🎆 🎆 🎆';
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    letter-spacing: 15px;
+    animation: bounce-decoration 2s ease-in-out infinite 0.3s;
+}
+
+@keyframes bounce-decoration {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-20px);
+    }
+}
+
+.greeting-text {
+    font-size: 90px;
+    color: white;
+    display: inline-block;
+    padding: 12px 26px;
+    background: rgba(0, 0, 0, 0.22);
+    border-radius: 12px;
+    -webkit-text-stroke: 0.8px rgba(0,0,0,0.55);
+    text-shadow: 0 4px 18px rgba(0,0,0,0.6),
+                 0 0 40px rgba(255, 255, 255, 0.85),
+                 0 0 80px rgba(255, 215, 0, 0.6);
+    margin-bottom: 15px;
+    animation: scaleIn 0.8s ease-out, pulse-text 2s ease-in-out infinite;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.name-display {
+    font-size: 60px;
+    background: linear-gradient(135deg, #FFD700, #FFA500, #FF1493, #00CED1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    animation: slideInDown 0.8s ease-out 0.2s both, shimmer 3s ease-in-out infinite;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 2px;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+}
+
+.year-text {
+    font-size: 50px;
+    color: white;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.7),
+                 0 0 60px rgba(0, 206, 209, 0.5);
+    margin-bottom: 35px;
+    animation: slideInUp 0.8s ease-out 0.4s both, float 3s ease-in-out infinite;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.wishes-list {
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    animation: fadeIn 1s ease-out 0.8s both;
+    max-width: 600px;
+    padding: 0 20px;
+}
+
+.wish {
+    font-size: 18px;
+    color: white;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(255, 105, 180, 0.25));
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    animation: slideInLeft 0.8s ease-out forwards;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5),
+                 0 0 20px rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                0 0 20px rgba(255, 215, 0, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.wish::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: shimmer-effect 3s infinite;
+}
+
+.wish:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                0 0 30px rgba(255, 215, 0, 0.4);
+    transform: translateY(-3px);
+}
+
+@keyframes shimmer-effect {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.wish-1 {
+    animation-delay: 1s;
+    border-left: 4px solid #FFD700;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.35), rgba(255, 165, 0, 0.25));
+}
+
+.wish-1:hover {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.5), rgba(255, 165, 0, 0.35));
+}
+
+.wish-2 {
+    animation-delay: 1.3s;
+    animation-name: slideInRight;
+    border-left: 4px solid #FF1493;
+    background: linear-gradient(135deg, rgba(255, 20, 147, 0.35), rgba(255, 105, 180, 0.25));
+}
+
+.wish-2:hover {
+    background: linear-gradient(135deg, rgba(255, 20, 147, 0.5), rgba(255, 105, 180, 0.35));
+}
+
+.wish-3 {
+    animation-delay: 1.6s;
+    animation-name: slideInLeft;
+    border-left: 4px solid #00CED1;
+    background: linear-gradient(135deg, rgba(0, 206, 209, 0.35), rgba(0, 255, 255, 0.25));
+}
+
+.wish-3:hover {
+    background: linear-gradient(135deg, rgba(0, 206, 209, 0.5), rgba(0, 255, 255, 0.35));
+}
+
+.wish-4 {
+    animation-delay: 1.9s;
+    animation-name: slideInRight;
+    border-left: 4px solid #FFA500;
+    background: linear-gradient(135deg, rgba(255, 165, 0, 0.35), rgba(255, 215, 0, 0.25));
+}
+
+.wish-4:hover {
+    background: linear-gradient(135deg, rgba(255, 165, 0, 0.5), rgba(255, 215, 0, 0.35));
+}
+
+.restart-btn {
+    margin-top: 35px;
+    margin-bottom: 20px;
+    padding: 12px 35px;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    color: #764ba2;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2),
+                0 0 0 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    animation: fadeInUp 1s ease-out 2.2s both;
+    position: relative;
+    overflow: hidden;
+}
+
+.restart-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(118, 75, 162, 0.1);
+    transition: left 0.5s;
+}
+
+.restart-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(118, 75, 162, 0.6);
+    color: white;
+    background: linear-gradient(135deg, #764ba2, #f093fb);
+}
+
+.restart-btn:hover::before {
+    left: 100%;
+}
+
+/* Confetti */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #FFD700;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes burst {
+    0% {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty));
+        opacity: 0;
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 40px rgba(255, 255, 255, 0.8),
+                     0 0 80px rgba(255, 215, 0, 0.6),
+                     0 0 120px rgba(255, 105, 180, 0.4);
+    }
+    50% {
+        text-shadow: 0 0 50px rgba(255, 255, 255, 1),
+                     0 0 100px rgba(255, 215, 0, 0.8),
+                     0 0 150px rgba(255, 105, 180, 0.6);
+    }
+}
+
+@keyframes shimmer {
+    0%, 100% {
+        filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+    }
+    50% {
+        filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 60px rgba(255, 105, 180, 0.6));
+    }
+}
+
+@keyframes pulse-text {
+    0%, 100% {
+        letter-spacing: 3px;
+        text-shadow: 0 0 40px rgba(255, 255, 255, 0.8),
+                     0 0 80px rgba(255, 215, 0, 0.6),
+                     0 0 120px rgba(255, 105, 180, 0.4);
+    }
+    50% {
+        letter-spacing: 5px;
+        text-shadow: 0 0 50px rgba(255, 255, 255, 1),
+                     0 0 100px rgba(255, 215, 0, 0.8),
+                     0 0 150px rgba(255, 105, 180, 0.6);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .year-title {
+        font-size: 70px;
+    }
+
+    .intro-text {
+        font-size: 18px;
+    }
+
+    .name-input {
+        width: 320px;
+        padding: 16px 26px;
+        font-size: 18px;
+    }
+
+    .celebrate-btn,
+    .restart-btn {
+        font-size: 16px;
+        padding: 12px 30px;
+    }
+
+    .greeting-text {
+        font-size: 45px;
+    }
+
+    .name-display {
+        font-size: 40px;
+    }
+
+    .year-text {
+        font-size: 35px;
+    }
+
+    .wish {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .year-title {
+        font-size: 50px;
+        margin-bottom: 10px;
+    }
+
+    .intro-text {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    .input-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .name-input {
+        width: 92%;
+        max-width: 320px;
+        padding: 14px 22px;
+        font-size: 18px;
+    }
+
+    .celebrate-btn {
+        width: 92%;
+        max-width: 320px;
+        padding: 14px 22px;
+        font-size: 16px;
+    }
+
+    .hint-text {
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    .greeting-text {
+        font-size: 35px;
+        margin-bottom: 10px;
+    }
+
+    .name-display {
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    .year-text {
+        font-size: 25px;
+        margin-bottom: 25px;
+    }
+
+    .wishes-list {
+        margin: 25px auto;
+        gap: 12px;
+    }
+
+    .wish {
+        font-size: 14px;
+        padding: 12px 16px;
+    }
+
+    .restart-btn {
+        width: 90%;
+        max-width: 250px;
+        margin-top: 25px;
+        padding: 10px 25px;
+        font-size: 14px;
+    }
+
+    .celebration-content {
+        padding-bottom: 90px; /* ensure space above footer on small screens */
+    }
+}
